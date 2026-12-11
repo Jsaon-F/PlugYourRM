@@ -157,9 +157,12 @@ def solve_homography_pnp(image_points, obj, K, refine_iters=20):
             if not np.all(np.isfinite(delta)):
                 mu *= 10.0
                 continue
-            nc, nr, nJ = _reprojection(rvec + delta[:3], t + delta[3:], obj, img, K)
+            candidate_rvec = _R_to_rotvec(
+                _rotvec_to_R(delta[:3]) @ _rotvec_to_R(rvec))
+            nc, nr, nJ = _reprojection(
+                candidate_rvec, t + delta[3:], obj, img, K)
             if nc is not None and nc < cost:
-                rvec = rvec + delta[:3]
+                rvec = candidate_rvec
                 t = t + delta[3:]
                 cost, res, J = nc, nr, nJ
                 mu = max(mu * 0.3, 1e-12)

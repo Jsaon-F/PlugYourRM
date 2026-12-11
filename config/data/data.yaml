@@ -32,6 +32,8 @@ sim:
     # 符的专属冷却——灯臂亮起时，每 0.8s 发一发。
     # 灯臂 hit_window = 2.5s，0.8s 节奏在窗口内能打 3 发，打不中还有机会。
     rune_cooldown: 0.8
+    angle_lpf_alpha: 0.25
+    angle_deadzone_deg: 0.5
 
   gimbal:
     alpha_max_yaw: 120.0

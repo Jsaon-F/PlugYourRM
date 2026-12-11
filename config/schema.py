@@ -20,6 +20,8 @@ class SimAimConfig:
     pitch_slew_deg: float
     cooldown: float
     rune_cooldown: float
+    angle_lpf_alpha: float
+    angle_deadzone_deg: float
 
 
 @dataclass
